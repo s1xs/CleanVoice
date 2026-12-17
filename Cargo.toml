@@ -1,0 +1,45 @@
+[package]
+name = "cleanvoice"
+version = "0.1.0"
+edition = "2024"
+description = "Mic processor: noise reduction, gate and 3-band EQ into a virtual cable"
+license = "MIT"
+
+[dependencies]
+cpal = "0.18"
+ringbuf = "0.6"
+nnnoiseless = { version = "0.5", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dirs = "7"
+png = "0.18"
+tray-icon = "0.28"
+wasapi = "0.28"
+eframe = { version = "0.38", default-features = false, features = [
+    "glow",
+    "default_fonts",
+] }
+windows = { version = "0.101", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_System_Registry",
+    "Win32_System_Com",
+    "Win32_System_Console",
+    "Win32_System_Threading",
+    "Win32_Security",
+    "Win32_System_LibraryLoader",
+    "Win32_Media_Audio",
+] }
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+opt-level = 3
+strip = true
+
+[profile.dev.package."*"]
+opt-level = 2
